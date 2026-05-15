@@ -1,0 +1,11 @@
+# Production (server): chỉ image — không build. Thư mục deploy: .env + backups/ + docker-compose.yml (file này upload rồi đổi tên thành docker-compose.yml).
+# Build image trên máy dev: scripts/deploy.ps1 hoặc: docker build -f Dockerfile --build-arg ... (xem scripts/deploy.sh)
+#
+services:
+  web:
+    image: ${DOCKER_IMAGE:-viconnec-web:latest}
+    pull_policy: ${COMPOSE_PULL_POLICY:-never}
+    container_name: viconnec_web_prod
+    restart: unless-stopped
+    ports:
+      - "${PROD_WEB_PORT:-8081}:80"

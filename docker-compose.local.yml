@@ -1,0 +1,25 @@
+# Local: build + chạy thử. Cổng host cố định 8090 (xem dòng ports).
+#
+#   1. Chạy và xem log trực tiếp (Ctrl+C để dừng):
+#      docker compose --env-file .env -f docker-compose.local.yml up --build
+#
+#   2. Chạy ngầm (Detached mode - Không hiện log terminal):
+#      docker compose --env-file .env -f docker-compose.local.yml up --build -d
+#
+#   3. Xem log khi đang chạy ngầm:
+#      docker logs -f viconnec_web_local
+#
+# Đổi cổng: sửa trực tiếp "8090:80" bên dưới.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY}
+    image: viconnec-web:local
+    container_name: viconnec_web_local
+    restart: unless-stopped
+    ports:
+      - "8090:80"

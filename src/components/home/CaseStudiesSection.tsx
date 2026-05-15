@@ -48,7 +48,7 @@ const CaseStudiesSection = () => (
             </h2>
           </div>
           <Link to="/case-studies">
-            <Button variant="outline" className="border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 gap-2">
+            <Button variant="outline" className="border-primary-foreground/20 text-primary-foreground bg-transparent hover:bg-primary-foreground/10 gap-2">
               Xem tất cả Dự án <ArrowRight size={16} />
             </Button>
           </Link>

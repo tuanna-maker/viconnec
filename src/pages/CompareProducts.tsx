@@ -169,7 +169,7 @@ const CompareProducts = () => {
                   </Button>
                 </Link>
                 <Link to="/products">
-                  <Button size="lg" variant="outline" className="border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 gap-2">
+                  <Button size="lg" variant="outline" className="border-primary-foreground/20 text-primary-foreground bg-transparent hover:bg-primary-foreground/10 gap-2">
                     <ArrowLeft size={16} /> Xem thêm Sản phẩm
                   </Button>
                 </Link>
